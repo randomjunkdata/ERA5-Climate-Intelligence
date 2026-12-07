@@ -1,0 +1,7 @@
+{
+  "locations": {"Delhi":[28.75,77.0],"Bahraich":[27.75,81.25],"Varanasi":[25.25,83.0]},
+  "first_year":1986, "train_end":2015, "selection_end":2020, "calibration_end":2023,
+  "era5_lag_days":6, "max_effective_lead":30, "forecast_days":15, "target_year":2027,
+  "thresholds":[42,44,45], "season_months":[3,4,5,6,7,8],
+  "benchmark_enabled":false, "seasonal_enabled":false
+}

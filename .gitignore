@@ -1,0 +1,7 @@
+__pycache__/
+*.nc
+*.grib
+*.tmp
+.venv/
+.env
+.cdsapirc

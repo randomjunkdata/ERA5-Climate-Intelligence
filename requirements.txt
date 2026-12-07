@@ -1,0 +1,12 @@
+numpy>=1.26,<3
+pandas>=2.2,<3
+scikit-learn>=1.5,<2
+requests>=2.32,<3
+xarray>=2024.10
+netCDF4>=1.7
+pyarrow>=17
+zarr>=3.0,<4
+fsspec>=2025.3
+gcsfs>=2025.3
+aiohttp>=3.10
+dask[array]>=2025.1
