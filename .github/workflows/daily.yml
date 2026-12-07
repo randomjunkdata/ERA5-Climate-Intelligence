@@ -1,0 +1,132 @@
+
+name: V7 daily temperature intelligence
+
+on:
+  workflow_dispatch:
+    inputs:
+      bootstrap:
+        type: boolean
+        description: Download historical ERA5 data from 1986
+        default: false
+
+  schedule:
+    - cron: '35 2 * * *'
+
+concurrency:
+  group: v7-daily
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run automated tests
+        run: python -m unittest discover -s tests
+
+      - name: Refresh ERA5
+        id: refresh
+        continue-on-error: true
+
+        env:
+          BOOTSTRAP: ${{ inputs.bootstrap }}
+          EDH_API_KEY: ${{ secrets.EDH_API_KEY }}
+          CDS_KEY: ${{ secrets.CDS_KEY }}
+          ENABLE_GOOGLE_ARCO: ${{ vars.ENABLE_GOOGLE_ARCO || 'true' }}
+
+        run: |
+          if [ "$BOOTSTRAP" = "true" ]; then
+            python ingest.py --bootstrap
+          else
+            python ingest.py
+          fi
+
+      - name: Checkpoint downloaded ERA5
+        run: |
+          git config user.name 'v7-climate-bot'
+          git config user.email 'v7-climate-bot@users.noreply.github.com'
+
+          if [ -f data/era5_daily.csv ]; then
+            git add data/era5_daily.csv
+
+            if [ -f data/source_status.json ]; then
+              git add data/source_status.json
+            fi
+
+            if ! git diff --cached --quiet; then
+              git commit -m "Checkpoint ERA5 daily data"
+              git push
+            fi
+          fi
+
+      - name: Publish research output
+        env:
+          OPEN_METEO_API_KEY: ${{ secrets.OPEN_METEO_API_KEY }}
+          DASHBOARD_URL: ${{ vars.DASHBOARD_URL }}
+          REFRESH_OUTCOME: ${{ steps.refresh.outcome }}
+          OMP_NUM_THREADS: '2'
+
+        run: python run.py
+
+      - name: Save data and archived forecasts
+        run: |
+          git config user.name 'v7-climate-bot'
+          git config user.email 'v7-climate-bot@users.noreply.github.com'
+
+          git add data/era5_daily.csv state/archive docs/latest.json docs/bulletin.txt
+
+          if ! git diff --cached --quiet; then
+            git commit -m "V7 daily temperature issue"
+            git push
+          fi
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload dashboard
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+
+      - name: Daily email
+        continue-on-error: true
+
+        env:
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ vars.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+
+        run: python email_report.py
+
+  deploy:
+    needs: research
+    runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Deploy dashboard
+        id: deployment
+        uses: actions/deploy-pages@v4
