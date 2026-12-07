@@ -1,13 +1,19 @@
 {
-  "refresh_utc": "2026-12-07T06:17:18.050410+00:00",
-  "sources_attempted": [
-    "EDH",
+  "refresh_utc": "2026-12-07T07:29:11.801741+00:00",
+  "cutoff": "2026-12-01",
+  "sources_enabled": [
     "CDS_ARCO",
+    "EDH",
     "GOOGLE_ARCO"
   ],
-  "failed_sources": [
-    "EDH"
+  "sources_attempted": [
+    "CDS_ARCO"
   ],
+  "sources_skipped": [
+    "EDH",
+    "GOOGLE_ARCO"
+  ],
+  "failed_sources": [],
   "locations": {
     "Delhi": {
       "latest": "2026-12-01",
