@@ -1,1 +1,0 @@
-No real forecast has been issued. Run ERA5 bootstrap and the daily research workflow.
