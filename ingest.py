@@ -1,3 +1,4 @@
+
 """ERA5-only point extraction. UTC days, hourly sampled daily extremes."""
 import argparse, json, os, time
 from pathlib import Path
@@ -35,7 +36,7 @@ def save_daily(new):
     old=read_daily()
     new=new.copy()
     if "source" not in new: new["source"]="imported/unknown"
-    x=pd.concat([old,new],ignore_index=True).drop_duplicates(["location","date"],keep="last").sort_values(["location","date"])
+    x=(new if old.empty else pd.concat([old,new],ignore_index=True)).drop_duplicates(["location","date"],keep="last").sort_values(["location","date"])
     FILE.parent.mkdir(exist_ok=True)
     tmp=FILE.with_suffix(".tmp")
     x.to_csv(tmp,index=False,date_format="%Y-%m-%d",float_format="%.4f")
@@ -68,94 +69,199 @@ def update(bootstrap=False):
     x=read_daily()
     if x.empty and not bootstrap:
         raise ValueError("Run bootstrap first")
-    # EDH historical, direct CDS ARCO recent preferred. Google is optional.
+
+    # CDS ARCO primary, EDH and Google ARCO as fallbacks.
     enabled=[]
-    if os.getenv("EDH_API_KEY"): enabled.append("EDH")
     if os.getenv("CDS_KEY"): enabled.append("CDS_ARCO")
+    if os.getenv("EDH_API_KEY"): enabled.append("EDH")
     if os.getenv("ENABLE_GOOGLE_ARCO","true").lower()=="true": enabled.append("GOOGLE_ARCO")
     if not any(p!="GOOGLE_ARCO" for p in enabled) and x.empty:
         raise ValueError("Historical bootstrap needs EDH_API_KEY or CDS_KEY")
+
     failures=[]
+    attempted=[]
+    skipped=[]
+    expected_full=pd.date_range(first,cutoff)
+
     # Bound each run so completed years can be committed even on slow EDH.
     deadline=time.monotonic()+90*60
+
     for name in enabled:
+        if attempted:
+            current=read_daily()
+            complete=all(
+                expected_full.difference(
+                    pd.DatetimeIndex(current[current.location==loc].date)
+                ).empty
+                for loc in locations
+            )
+            if complete:
+                skipped.append(name)
+                print(name, "skipped: ERA5 coverage complete", flush=True)
+                continue
+
+        attempted.append(name)
         ds=None
+
         try:
             ds=retry(lambda:open_source(name),name+" metadata")
             end=min(cutoff,last_complete_date(ds,name))
+
             if end<first: continue
+
             current=read_daily()
             missing=[]
+
             for loc in locations:
                 q=current[current.location==loc]
                 expected=pd.date_range(first,end)
                 missing.extend(expected.difference(pd.DatetimeIndex(q.date)))
+
             if name=="GOOGLE_ARCO":
-                # Do not re-fetch the entire global hourly grid archive.
+                # Only retrieve missing dates in the recent 45-day window.
                 if current.empty: continue
-                start=max(first,end-pd.Timedelta(days=44))
-                latest=min(current[current.location==loc].date.max() for loc in locations)
-                if pd.isna(latest) or latest<start-pd.Timedelta(days=1):
-                    print("Google skipped: historical gap exceeds 45 days",flush=True)
+                recent_start=max(first,end-pd.Timedelta(days=44))
+                recent_missing=[d for d in missing if d>=recent_start]
+                if not recent_missing:
                     continue
-                start=max(start,latest-pd.Timedelta(days=2))
-                # Refresh provisional Google tail only, preserving EDH/CDS overlap.
-                if all(current[current.location==loc].date.max()>=end for loc in locations):
-                    continue
+                start=min(recent_missing)
+
+            elif name=="EDH" and name!=enabled[0] and not missing:
+                continue
+
             elif missing:
                 if not bootstrap and min(missing)<cutoff-pd.Timedelta(days=150):
                     print("Historical coverage incomplete; use bootstrap",flush=True)
                     continue
                 start=min(min(missing),end-pd.Timedelta(days=120))
                 start=max(first,start)
+
             else:
                 # ERA5T revisions are reconciled repeatedly over a four-month window.
                 start=max(first,end-pd.Timedelta(days=120))
+
             # EDH only needs to repeat its historical tail when its archive advances.
             if name=="EDH" and not missing and "source" in current:
                 prior=current[current.source=="EDH"]
                 if not prior.empty and all(prior[prior.location==loc].date.max()>=end for loc in locations):
                     continue
+
             while start<=end:
                 if time.monotonic()>deadline:
                     raise TimeoutError("Refresh time budget reached; rerun bootstrap")
+
                 span=7 if name=="GOOGLE_ARCO" else 365 if name=="EDH" else 365*5
                 stop=min(end,start+pd.Timedelta(days=span-1))
+
                 print(name,start.date(),stop.date(),flush=True)
-                new=retry(lambda:extract(ds,start,stop,locations),name+" read")
-                if new.empty: raise ValueError("No complete hourly days returned")
+
+                new=retry(
+                    lambda:extract(ds,start,stop,locations),
+                    name+" read"
+                )
+
+                if new.empty:
+                    raise ValueError("No complete hourly days returned")
+
                 # Confirm provider consistency on overlap; do not silently mix incompatible grids.
                 existing=read_daily()
-                overlap=new.merge(existing,on=["location","date"],suffixes=("_new","_old"))
+                overlap=new.merge(
+                    existing,
+                    on=["location","date"],
+                    suffixes=("_new","_old")
+                )
+
                 if not overlap.empty:
-                    other=overlap[~overlap.source.eq(name)&~overlap.source.str.contains("unknown",na=False)]
-                    if not other.empty and any((other[k+"_new"]-other[k+"_old"]).abs().median()>0.5 for k in ("tmax","tmin","tmean")):
+                    other=overlap[
+                        ~overlap.source.eq(name)
+                        & ~overlap.source.str.contains("unknown",na=False)
+                    ]
+
+                    if not other.empty and any(
+                        (other[k+"_new"]-other[k+"_old"]).abs().median()>0.5
+                        for k in ("tmax","tmin","tmean")
+                    ):
                         raise ValueError("Cross-provider temperature mismatch")
+
                 new["source"]=name
-                if name=="GOOGLE_ARCO":
-                    protected=existing[existing.source.isin(["EDH","CDS_ARCO"])]
-                    new=new.merge(protected[["location","date"]],on=["location","date"],how="left",indicator=True)
+
+                if name in ("EDH","GOOGLE_ARCO"):
+                    protected_sources=["CDS_ARCO"] if name=="EDH" else ["EDH","CDS_ARCO"]
+                    protected=existing[existing.source.isin(protected_sources)]
+
+                    new=new.merge(
+                        protected[["location","date"]],
+                        on=["location","date"],
+                        how="left",
+                        indicator=True
+                    )
+
                     new=new[new._merge=="left_only"].drop(columns="_merge")
-                if not new.empty: save_daily(new)
+
+                if not new.empty:
+                    save_daily(new)
+
                 start=stop+pd.Timedelta(days=1)
+
         except Exception as exc:
             failures.append(name)
             print(name,"unavailable:",type(exc).__name__,flush=True)
+
         finally:
-            if ds is not None: ds.close()
+            if ds is not None:
+                ds.close()
+
     saved=read_daily()
-    status={"refresh_utc":pd.Timestamp.now(tz="UTC").isoformat(),"sources_attempted":enabled,"failed_sources":failures,"locations":{}}
+
+    status={
+        "refresh_utc":pd.Timestamp.now(tz="UTC").isoformat(),
+        "cutoff":str(cutoff.date()),
+        "sources_enabled":enabled,
+        "sources_attempted":attempted,
+        "sources_skipped":skipped,
+        "failed_sources":failures,
+        "locations":{}
+    }
+
     for loc in locations:
         q=saved[saved.location==loc]
         latest=q.date.max()
-        missing=len(pd.date_range(first,latest).difference(pd.DatetimeIndex(q.date))) if pd.notna(latest) else None
-        status["locations"][loc]={"latest":str(latest.date()) if pd.notna(latest) else None,"missing_days":missing,"sources":q.source.value_counts().to_dict()}
+        missing=len(expected_full.difference(pd.DatetimeIndex(q.date)))
+
+        status["locations"][loc]={
+            "latest":str(latest.date()) if pd.notna(latest) else None,
+            "missing_days":missing,
+            "sources":q.source.value_counts().to_dict()
+        }
+
     FILE.parent.mkdir(exist_ok=True)
-    FILE.parent.joinpath("source_status.json").write_text(json.dumps(status,indent=2))
-    if saved.empty or not enabled or failures or any(v["missing_days"]!=0 or v["latest"] is None for v in status["locations"].values()):
-        raise RuntimeError("Refresh incomplete; successful data retained. Inspect source status and rerun as needed.")
+
+    FILE.parent.joinpath("source_status.json").write_text(
+        json.dumps(status,indent=2)
+    )
+
+    if saved.empty or not enabled or any(
+        v["missing_days"]!=0 or v["latest"] is None
+        for v in status["locations"].values()
+    ):
+        raise RuntimeError(
+            "Refresh incomplete; successful data retained. "
+            "Inspect source status and rerun as needed."
+        )
+
+    if failures:
+        print("WARNING: unavailable providers:", ", ".join(failures), flush=True)
+
+    print("ERA5 coverage complete through", cutoff.date(), flush=True)
+
 
 if __name__=="__main__":
-    p=argparse.ArgumentParser(); p.add_argument("--bootstrap",action="store_true"); p.add_argument("--import-raw"); a=p.parse_args()
-    if a.import_raw: import_raw(a.import_raw)
-    else: update(a.bootstrap)
+    p=argparse.ArgumentParser()
+    p.add_argument("--bootstrap",action="store_true")
+    p.add_argument("--import-raw")
+    a=p.parse_args()
+
+    if a.import_raw:
+        import_raw(a.import_raw)
+    else:
+        update(a.bootstrap)
