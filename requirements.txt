@@ -10,3 +10,6 @@ fsspec>=2025.3
 gcsfs>=2025.3
 aiohttp>=3.10
 dask[array]>=2025.1
+xgboost>=2.1,<4
+lightgbm>=4.5,<5
+# Optional recurrent networks (installed separately in workflow)
