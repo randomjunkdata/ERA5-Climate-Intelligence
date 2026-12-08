@@ -1,47 +1,34 @@
-ERA5 Climate Intelligence V7 | 2026-12-07
-Research forecasts only; UTC hourly sampled daily maximum.
+Daily temperature intelligence | 2026-12-08
+ERA5-based research outlook; UTC daily temperatures. 1986–2025 complete-year reference normal.
 
-Delhi — Ridge | ERA5 through 2026-12-01 (6 days old)
-Expected peak 24.0°C on 2026-12-08 (80% empirical interval 20.7–26.6°C).
-Highest daily probability ≥44°C: 0% on 2026-12-08 (calibration n=543).
-Highest daily probability ≥45°C: 0% on 2026-12-08 (calibration n=543).
-Highest rolling 7-day chance of ≥44°C: 0%, 2026-12-08–2026-12-14 (matched historical residual paths; n=519).
-Highest rolling 7-day chance of ≥45°C: 0%, 2026-12-08–2026-12-14 (matched historical residual paths; n=519).
-ECMWF IFS benchmark on that date: 22.4°C.
-Latest ERA5 max 25.0°C; anomaly -0.1°C vs training climatology.
-Historical ≥44°C: 3.3 days/season; peak weekly historical risk 34%, week of 2027-05-31 (n=41 seasons; not a 2027 forecast).
-Historical ≥45°C: 1.0 days/season; peak weekly historical risk 15%, week of 2027-05-24 (n=41 seasons; not a 2027 forecast).
-Live verification pending; historical holdout is not live accuracy.
-ERA5 refresh failed; existing stored data used
-Latest available ERA5 provider: CDS_ARCO
+Delhi: ERA5 through 2026-12-02 (6 days behind issue).
+Highest forecast daytime temperature 23.4°C on 2026-12-09; lowest daily minimum 8.1°C on 2026-12-29.
+Three-week average departures from normal: maximum +0.0°C, minimum +0.3°C.
+Highest estimated daily chance of ≥44°C: 0.0% on 2026-12-09 (historical residual estimate; 0% means no crossing in the sample, not impossible).
+Highest estimated daily chance of ≥45°C: 0.0% on 2026-12-09 (historical residual estimate; 0% means no crossing in the sample, not impossible).
+Live verification pending. Historical backtests are not live accuracy.
+Daily learning is collecting evidence; correction starts after 15 matched dates per horizon group.
+Unavailable model candidates: LSTM, GRU
 
-Bahraich — Ridge | ERA5 through 2026-12-01 (6 days old)
-Expected peak 25.1°C on 2026-12-08 (80% empirical interval 21.5–27.2°C).
-Highest daily probability ≥44°C: 0% on 2026-12-08 (calibration n=543).
-Highest daily probability ≥45°C: 0% on 2026-12-08 (calibration n=543).
-Highest rolling 7-day chance of ≥44°C: 0%, 2026-12-08–2026-12-14 (matched historical residual paths; n=519).
-Highest rolling 7-day chance of ≥45°C: 0%, 2026-12-08–2026-12-14 (matched historical residual paths; n=519).
-ECMWF IFS benchmark on that date: 22.2°C.
-Latest ERA5 max 25.3°C; anomaly -0.3°C vs training climatology.
-Historical ≥44°C: 0.5 days/season; peak weekly historical risk 10%, week of 2027-06-14 (n=41 seasons; not a 2027 forecast).
-Historical ≥45°C: 0.0 days/season; peak weekly historical risk 0%, week of 2027-03-01 (n=41 seasons; not a 2027 forecast).
-Live verification pending; historical holdout is not live accuracy.
-ERA5 refresh failed; existing stored data used
-Latest available ERA5 provider: CDS_ARCO
+Bahraich: ERA5 through 2026-12-02 (6 days behind issue).
+Highest forecast daytime temperature 24.3°C on 2026-12-09; lowest daily minimum 9.2°C on 2026-12-29.
+Three-week average departures from normal: maximum -0.0°C, minimum +0.3°C.
+Highest estimated daily chance of ≥44°C: 0.0% on 2026-12-09 (historical residual estimate; 0% means no crossing in the sample, not impossible).
+Highest estimated daily chance of ≥45°C: 0.0% on 2026-12-09 (historical residual estimate; 0% means no crossing in the sample, not impossible).
+Live verification pending. Historical backtests are not live accuracy.
+Daily learning is collecting evidence; correction starts after 15 matched dates per horizon group.
+Unavailable model candidates: LSTM, GRU
+Seasonal outlook unavailable: ReadTimeout
 
-Varanasi — Ridge | ERA5 through 2026-12-01 (6 days old)
-Expected peak 25.5°C on 2026-12-08 (80% empirical interval 22.7–27.7°C).
-Highest daily probability ≥44°C: 0% on 2026-12-08 (calibration n=543).
-Highest daily probability ≥45°C: 0% on 2026-12-08 (calibration n=543).
-Highest rolling 7-day chance of ≥44°C: 0%, 2026-12-08–2026-12-14 (matched historical residual paths; n=519).
-Highest rolling 7-day chance of ≥45°C: 0%, 2026-12-08–2026-12-14 (matched historical residual paths; n=519).
-ECMWF IFS benchmark on that date: 24.5°C.
-Latest ERA5 max 25.9°C; anomaly -0.6°C vs training climatology.
-Historical ≥44°C: 3.3 days/season; peak weekly historical risk 27%, week of 2027-05-24 (n=41 seasons; not a 2027 forecast).
-Historical ≥45°C: 0.9 days/season; peak weekly historical risk 17%, week of 2027-05-31 (n=41 seasons; not a 2027 forecast).
-Live verification pending; historical holdout is not live accuracy.
-ERA5 refresh failed; existing stored data used
-Latest available ERA5 provider: CDS_ARCO
+Varanasi: ERA5 through 2026-12-02 (6 days behind issue).
+Highest forecast daytime temperature 25.1°C on 2026-12-09; lowest daily minimum 10.3°C on 2026-12-29.
+Three-week average departures from normal: maximum -0.2°C, minimum +0.2°C.
+Highest estimated daily chance of ≥44°C: 0.0% on 2026-12-09 (historical residual estimate; 0% means no crossing in the sample, not impossible).
+Highest estimated daily chance of ≥45°C: 0.0% on 2026-12-09 (historical residual estimate; 0% means no crossing in the sample, not impossible).
+Live verification pending. Historical backtests are not live accuracy.
+Daily learning is collecting evidence; correction starts after 15 matched dates per horizon group.
+Unavailable model candidates: LSTM, GRU
+ECMWF comparison unavailable: ReadTimeout
 
 Dashboard: 
-Probability is not confidence; rare-event frequencies are empirical estimates, not guarantees. ERA5 is gridded reanalysis, not station observations.
+Research forecasts, not official weather warnings. ECMWF is an independent comparison, not a model input.
