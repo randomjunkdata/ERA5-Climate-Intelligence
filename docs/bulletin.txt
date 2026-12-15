@@ -1,32 +1,37 @@
-Daily temperature intelligence | 2026-12-14
+Daily temperature intelligence | 2026-12-15
 ERA5-based research outlook; UTC daily temperatures. 1986–2025 complete-year reference normal.
 
-Delhi: ERA5 through 2026-12-08 (6 days behind issue).
-Highest forecast daytime temperature 22.3°C on 2026-12-15; lowest daily minimum 8.0°C on 2027-01-02.
-Three-week average departures from normal: maximum +0.1°C, minimum +0.4°C.
-Highest estimated daily chance of ≥44°C: 0.0% on 2026-12-15 (historical residual estimate; 0% means no crossing in the sample, not impossible).
-Highest estimated daily chance of ≥45°C: 0.0% on 2026-12-15 (historical residual estimate; 0% means no crossing in the sample, not impossible).
-Live verification pending. Historical backtests are not live accuracy.
+Delhi: ERA5 through 2026-12-09 (6 days behind issue).
+Highest forecast daytime temperature 22.0°C on 2026-12-16; lowest daily minimum 8.0°C on 2027-01-03.
+Three-week average departures from normal: maximum +0.1°C, minimum +0.3°C.
+Highest estimated daily chance of ≥44°C: 0.0% on 2026-12-16 (historical residual estimate; 0% means no crossing in the sample, not impossible).
+Highest estimated daily chance of ≥45°C: 0.0% on 2026-12-16 (historical residual estimate; 0% means no crossing in the sample, not impossible).
+Latest verified forecast target: 2026-12-09.
+Week 1 tmax: fixed MAE 1.00°C, adjusted MAE 1.00°C, 1 matched pairs across 1 dates.
+Week 1 tmin: fixed MAE 1.89°C, adjusted MAE 1.89°C, 1 matched pairs across 1 dates.
 Daily learning is collecting evidence; correction starts after 15 matched dates per horizon group.
 Unavailable model candidates: LSTM, GRU
 
-Bahraich: ERA5 through 2026-12-08 (6 days behind issue).
-Highest forecast daytime temperature 23.3°C on 2026-12-15; lowest daily minimum 9.0°C on 2027-01-02.
-Three-week average departures from normal: maximum +0.0°C, minimum +0.2°C.
-Highest estimated daily chance of ≥44°C: 0.0% on 2026-12-15 (historical residual estimate; 0% means no crossing in the sample, not impossible).
-Highest estimated daily chance of ≥45°C: 0.0% on 2026-12-15 (historical residual estimate; 0% means no crossing in the sample, not impossible).
-Live verification pending. Historical backtests are not live accuracy.
+Bahraich: ERA5 through 2026-12-09 (6 days behind issue).
+Highest forecast daytime temperature 23.1°C on 2026-12-16; lowest daily minimum 9.0°C on 2027-01-03.
+Three-week average departures from normal: maximum +0.1°C, minimum +0.2°C.
+Highest estimated daily chance of ≥44°C: 0.0% on 2026-12-16 (historical residual estimate; 0% means no crossing in the sample, not impossible).
+Highest estimated daily chance of ≥45°C: 0.0% on 2026-12-16 (historical residual estimate; 0% means no crossing in the sample, not impossible).
+Latest verified forecast target: 2026-12-09.
+Week 1 tmax: fixed MAE 0.75°C, adjusted MAE 0.75°C, 1 matched pairs across 1 dates.
+Week 1 tmin: fixed MAE 0.15°C, adjusted MAE 0.15°C, 1 matched pairs across 1 dates.
 Daily learning is collecting evidence; correction starts after 15 matched dates per horizon group.
 Unavailable model candidates: LSTM, GRU
 ECMWF comparison unavailable: ReadTimeout
-Seasonal outlook unavailable: ReadTimeout
 
-Varanasi: ERA5 through 2026-12-08 (6 days behind issue).
-Highest forecast daytime temperature 24.5°C on 2026-12-15; lowest daily minimum 10.2°C on 2027-01-02.
+Varanasi: ERA5 through 2026-12-09 (6 days behind issue).
+Highest forecast daytime temperature 24.2°C on 2026-12-16; lowest daily minimum 10.2°C on 2027-01-03.
 Three-week average departures from normal: maximum +0.1°C, minimum +0.3°C.
-Highest estimated daily chance of ≥44°C: 0.0% on 2026-12-15 (historical residual estimate; 0% means no crossing in the sample, not impossible).
-Highest estimated daily chance of ≥45°C: 0.0% on 2026-12-15 (historical residual estimate; 0% means no crossing in the sample, not impossible).
-Live verification pending. Historical backtests are not live accuracy.
+Highest estimated daily chance of ≥44°C: 0.0% on 2026-12-16 (historical residual estimate; 0% means no crossing in the sample, not impossible).
+Highest estimated daily chance of ≥45°C: 0.0% on 2026-12-16 (historical residual estimate; 0% means no crossing in the sample, not impossible).
+Latest verified forecast target: 2026-12-09.
+Week 1 tmax: fixed MAE 1.71°C, adjusted MAE 1.71°C, 1 matched pairs across 1 dates.
+Week 1 tmin: fixed MAE 1.52°C, adjusted MAE 1.52°C, 1 matched pairs across 1 dates.
 Daily learning is collecting evidence; correction starts after 15 matched dates per horizon group.
 Unavailable model candidates: LSTM, GRU
 
