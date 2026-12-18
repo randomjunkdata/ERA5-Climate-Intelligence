@@ -1,6 +1,6 @@
 {
-  "refresh_utc": "2026-12-17T08:45:49.123548+00:00",
-  "cutoff": "2026-12-11",
+  "refresh_utc": "2026-12-18T08:39:52.286096+00:00",
+  "cutoff": "2026-12-12",
   "sources_enabled": [
     "CDS_ARCO",
     "EDH",
@@ -16,24 +16,24 @@
   "failed_sources": [],
   "locations": {
     "Delhi": {
-      "latest": "2026-12-11",
+      "latest": "2026-12-12",
       "missing_days": 0,
       "sources": {
-        "CDS_ARCO": 14955
+        "CDS_ARCO": 14956
       }
     },
     "Bahraich": {
-      "latest": "2026-12-11",
+      "latest": "2026-12-12",
       "missing_days": 0,
       "sources": {
-        "CDS_ARCO": 14955
+        "CDS_ARCO": 14956
       }
     },
     "Varanasi": {
-      "latest": "2026-12-11",
+      "latest": "2026-12-12",
       "missing_days": 0,
       "sources": {
-        "CDS_ARCO": 14955
+        "CDS_ARCO": 14956
       }
     }
   }
