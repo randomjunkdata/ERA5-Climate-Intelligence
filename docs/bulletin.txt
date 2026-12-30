@@ -1,37 +1,37 @@
-Daily temperature intelligence | 2026-12-29
+Daily temperature intelligence | 2026-12-30
 ERA5-based research outlook; UTC daily temperatures. 1986–2025 complete-year reference normal.
 
-Delhi: ERA5 through 2026-12-23 (6 days behind issue).
-Highest forecast daytime temperature 19.7°C on 2026-12-30; lowest daily minimum 7.8°C on 2027-01-14.
-Three-week average departures from normal: maximum +0.0°C, minimum +0.2°C.
-Highest estimated daily chance of ≥44°C: 0.0% on 2026-12-30 (historical residual estimate; 0% means no crossing in the sample, not impossible).
-Highest estimated daily chance of ≥45°C: 0.0% on 2026-12-30 (historical residual estimate; 0% means no crossing in the sample, not impossible).
-Latest verified forecast target: 2026-12-23.
-Week 1 tmax: fixed MAE 1.94°C, adjusted MAE 1.94°C, 84 matched pairs across 15 dates.
-Week 1 tmin: fixed MAE 1.92°C, adjusted MAE 1.92°C, 84 matched pairs across 15 dates.
+Delhi: ERA5 through 2026-12-24 (6 days behind issue).
+Highest forecast daytime temperature 19.7°C on 2027-01-20; lowest daily minimum 7.8°C on 2027-01-15.
+Three-week average departures from normal: maximum +0.1°C, minimum +0.3°C.
+Highest estimated daily chance of ≥44°C: 0.0% on 2026-12-31 (historical residual estimate; 0% means no crossing in the sample, not impossible).
+Highest estimated daily chance of ≥45°C: 0.0% on 2026-12-31 (historical residual estimate; 0% means no crossing in the sample, not impossible).
+Latest verified forecast target: 2026-12-24.
+Week 1 tmax: fixed MAE 2.02°C, adjusted MAE 2.02°C, 91 matched pairs across 16 dates.
+Week 1 tmin: fixed MAE 2.14°C, adjusted MAE 2.14°C, 91 matched pairs across 16 dates.
 Unavailable model candidates: LSTM, GRU
 
-Bahraich: ERA5 through 2026-12-23 (6 days behind issue).
-Highest forecast daytime temperature 20.7°C on 2027-01-19; lowest daily minimum 8.6°C on 2027-01-02.
-Three-week average departures from normal: maximum -0.5°C, minimum -0.0°C.
-Highest estimated daily chance of ≥44°C: 0.0% on 2026-12-30 (historical residual estimate; 0% means no crossing in the sample, not impossible).
-Highest estimated daily chance of ≥45°C: 0.0% on 2026-12-30 (historical residual estimate; 0% means no crossing in the sample, not impossible).
-Latest verified forecast target: 2026-12-23.
-Week 1 tmax: fixed MAE 3.06°C, adjusted MAE 3.06°C, 84 matched pairs across 15 dates.
-Week 1 tmin: fixed MAE 1.85°C, adjusted MAE 1.85°C, 84 matched pairs across 15 dates.
+Bahraich: ERA5 through 2026-12-24 (6 days behind issue).
+Highest forecast daytime temperature 20.8°C on 2027-01-20; lowest daily minimum 8.8°C on 2027-01-02.
+Three-week average departures from normal: maximum -0.6°C, minimum +0.0°C.
+Highest estimated daily chance of ≥44°C: 0.0% on 2026-12-31 (historical residual estimate; 0% means no crossing in the sample, not impossible).
+Highest estimated daily chance of ≥45°C: 0.0% on 2026-12-31 (historical residual estimate; 0% means no crossing in the sample, not impossible).
+Latest verified forecast target: 2026-12-24.
+Week 1 tmax: fixed MAE 3.04°C, adjusted MAE 3.04°C, 91 matched pairs across 16 dates.
+Week 1 tmin: fixed MAE 1.92°C, adjusted MAE 1.92°C, 91 matched pairs across 16 dates.
 Unavailable model candidates: LSTM, GRU
 ECMWF comparison unavailable: ReadTimeout
-
-Varanasi: ERA5 through 2026-12-23 (6 days behind issue).
-Highest forecast daytime temperature 22.4°C on 2027-01-19; lowest daily minimum 9.8°C on 2027-01-02.
-Three-week average departures from normal: maximum +0.2°C, minimum -0.1°C.
-Highest estimated daily chance of ≥44°C: 0.0% on 2026-12-30 (historical residual estimate; 0% means no crossing in the sample, not impossible).
-Highest estimated daily chance of ≥45°C: 0.0% on 2026-12-30 (historical residual estimate; 0% means no crossing in the sample, not impossible).
-Latest verified forecast target: 2026-12-23.
-Week 1 tmax: fixed MAE 2.30°C, adjusted MAE 2.30°C, 84 matched pairs across 15 dates.
-Week 1 tmin: fixed MAE 2.30°C, adjusted MAE 2.30°C, 84 matched pairs across 15 dates.
-Unavailable model candidates: LSTM, GRU
 Seasonal outlook unavailable: ReadTimeout
+
+Varanasi: ERA5 through 2026-12-24 (6 days behind issue).
+Highest forecast daytime temperature 22.4°C on 2027-01-20; lowest daily minimum 9.7°C on 2027-01-16.
+Three-week average departures from normal: maximum +0.1°C, minimum -0.1°C.
+Highest estimated daily chance of ≥44°C: 0.0% on 2026-12-31 (historical residual estimate; 0% means no crossing in the sample, not impossible).
+Highest estimated daily chance of ≥45°C: 0.0% on 2026-12-31 (historical residual estimate; 0% means no crossing in the sample, not impossible).
+Latest verified forecast target: 2026-12-24.
+Week 1 tmax: fixed MAE 2.45°C, adjusted MAE 2.45°C, 91 matched pairs across 16 dates.
+Week 1 tmin: fixed MAE 2.35°C, adjusted MAE 2.35°C, 91 matched pairs across 16 dates.
+Unavailable model candidates: LSTM, GRU
 
 Dashboard: 
 Research forecasts, not official weather warnings. ECMWF is an independent comparison, not a model input.
